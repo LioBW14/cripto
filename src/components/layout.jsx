@@ -18,12 +18,10 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import HomeIcon from '@mui/icons-material/Home';
 import InfoIcon from '@mui/icons-material/Info';
-import { Routes, Route } from "react-router";
+import { Routes, Route, useNavigate, Link } from "react-router-dom";
 import Home from '../pages/home';
 import About from '../pages/about';
 import Detail from '../pages/detail';
-import { useNavigate } from 'react-router';
-import { Link } from 'react-router';
 
 const drawerWidth = 240;
 
