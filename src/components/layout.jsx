@@ -22,6 +22,7 @@ import { Routes, Route, useNavigate, Link } from "react-router-dom";
 import Home from '../pages/home';
 import About from '../pages/about';
 import Detail from '../pages/detail';
+import NotFound from '../pages/No_encontrado';
 
 const drawerWidth = 240;
 
@@ -165,6 +166,7 @@ export default function Layout() {
                     <Route path="/" element={<Home />} />
                     <Route path="/about" element={<About />} />
                     <Route path="/detail/:id" element={<Detail />} />
+                    <Route path="*" element={<NotFound />} />
                 </Routes>
             </Main>
         </Box>

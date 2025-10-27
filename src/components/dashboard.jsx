@@ -1,38 +1,16 @@
-import * as React from "react";
-import {
-  Box,
-  CssBaseline,
-  Drawer,
-  IconButton,
-  Typography,
-  Stack,
-  FormControl,
-  Select,
-  MenuItem,
-  TextField,
-  Divider,
-  List,
-  ListItem,
-  ListItemText,
-  AppBar,
-  Toolbar,
-  Container,
-} from "@mui/material";
+﻿import * as React from "react";
+import { Box, Drawer, IconButton, Typography, Stack, TextField } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-import { Link } from "react-router-dom";
+import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
+import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 
 const drawerWidth = 260;
 
-export default function Dashboard({ 
-  sortOrder, 
-  setSortOrder, 
-  limit, 
-  setLimit 
-}) {
+export default function Dashboard({ sortOrder, setSortOrder, limit, setLimit }) {
   const [open, setOpen] = React.useState(false);
 
   const toggleDrawer = () => {
-    setOpen(!open);
+    setOpen((prev) => !prev);
   };
 
   const drawer = (
@@ -41,24 +19,26 @@ export default function Dashboard({
         Filtros
       </Typography>
       <Stack spacing={2}>
-        {/* Controles de orden asc/desc */}
-        <Stack spacing={1} direction="row">
+        <Stack spacing={1} direction="row" alignItems="center">
+          {/* Controles de orden asc/desc */}
           <Typography variant="subtitle2">Ordenar:</Typography>
           <IconButton
             color={sortOrder === "desc" ? "primary" : "default"}
             onClick={() => setSortOrder("desc")}
+            aria-label="Orden descendente"
           >
-            ↓
+            <ArrowDownwardIcon fontSize="small" />
           </IconButton>
           <IconButton
             color={sortOrder === "asc" ? "primary" : "default"}
             onClick={() => setSortOrder("asc")}
+            aria-label="Orden ascendente"
           >
-            ↑
+            <ArrowUpwardIcon fontSize="small" />
           </IconButton>
         </Stack>
 
-        {/* Control de límite */}
+        {/* Control de limite */}
         <Stack spacing={1}>
           <Typography variant="subtitle2">Mostrar cantidad</Typography>
           <TextField
@@ -66,12 +46,10 @@ export default function Dashboard({
             size="small"
             label="Cantidad"
             value={limit}
-            onChange={(e) => {
-              const v =
-                e.target.value === ""
-                  ? 0
-                  : Math.max(0, Number(e.target.value));
-              setLimit(v);
+            onChange={(event) => {
+              const { value } = event.target;
+              const parsed = value === "" ? 0 : Math.max(0, Number(value));
+              setLimit(parsed);
             }}
             inputProps={{ min: 0 }}
             sx={{ width: 140 }}
@@ -80,13 +58,13 @@ export default function Dashboard({
         </Stack>
       </Stack>
 
-      {/* Puedes agregar más filtros o enlaces aquí */}
+      {/* Puedes agregar mas filtros o enlaces aqui */}
     </Box>
   );
 
   return (
     <>
-      {/* Botón para abrir/cerrar Drawer */}
+      {/* Boton para abrir/cerrar Drawer */}
       <IconButton
         onClick={toggleDrawer}
         sx={{
@@ -100,6 +78,7 @@ export default function Dashboard({
             bgcolor: "background.paper",
           },
         }}
+        aria-label={open ? "Cerrar filtros" : "Abrir filtros"}
       >
         <MenuIcon />
       </IconButton>
@@ -122,3 +101,7 @@ export default function Dashboard({
     </>
   );
 }
+
+
+
+
